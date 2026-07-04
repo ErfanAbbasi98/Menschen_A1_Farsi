@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menschen A1.2 — مرجع کامل فارسی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --blue: #5A4FCF;
+  --blue-light: #EEEDFE;
+  --blue-mid: #7F77DD;
+  --blue-dark: #3F35A0;
+  --teal: #0F6E56;
+  --teal-light: #E1F5EE;
+  --teal-mid: #1D9E75;
+  --green: #3B6D11;
+  --green-light: #EAF3DE;
+  --amber: #854F0B;
+  --amber-light: #FAEEDA;
+  --amber-mid: #EF9F27;
+  --coral: #993C1D;
+  --coral-light: #FAECE7;
+  --coral-mid: #D85A30;
+  --purple: #534AB7;
+  --purple-light: #EEEDFE;
+  --purple-mid: #7F77DD;
+  --red: #A32D2D;
+  --red-light: #FCEBEB;
+  --gray: #5F5E5A;
+  --gray-light: #F1EFE8;
+  --text: #1a1a1a;
+  --text2: #555;
+  --text3: #888;
+  --bg: #fafaf9;
+  --bg2: #f4f3f0;
+  --border: rgba(0,0,0,0.1);
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.header {
+  background: var(--blue-dark);
+  color: #fff;
+  padding: 1.5rem 1.25rem 1rem;
+  text-align: center;
+}
+.header h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.header p { font-size: 13px; opacity: 0.8; }
+
+.search-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 1rem;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.search-bar input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 12px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+.search-bar input:focus { border-color: var(--blue-mid); }
+.search-results { display: none; padding: 1rem; }
+.search-results.active { display: block; }
+
+.nav {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  overflow-x: auto;
+  gap: 0;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border: none;
+  background: none;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.nav-btn:hover { color: var(--blue); background: var(--blue-light); }
+.nav-btn.active { color: var(--blue-dark); border-bottom-color: var(--blue-dark); background: var(--blue-light); }
+
+.content { padding: 1rem; max-width: 960px; margin: 0 auto; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--blue-dark);
+  margin: 1.25rem 0 0.5rem;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--blue-light);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title .badge {
+  font-size: 11px;
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.tip-box {
+  background: var(--amber-light);
+  border-right: 3px solid var(--amber-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--amber);
+  margin-bottom: 1rem;
+}
+
+.table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 500px;
+}
+th {
+  background: var(--blue-dark);
+  color: #fff;
+  padding: 8px 10px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 12px;
+}
+td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: var(--bg2); }
+tr:hover td { background: var(--blue-light); }
+
+.art-der { color: var(--blue-dark); font-weight: 600; }
+.art-die { color: #993556; font-weight: 600; }
+.art-das { color: var(--green); font-weight: 600; }
+
+.de { direction: ltr; text-align: left; font-family: Arial, sans-serif; unicode-bidi: isolate; }
+.fa { direction: rtl; text-align: right; font-family: 'Vazirmatn', sans-serif; unicode-bidi: isolate; }
+td.de { direction: ltr; text-align: left; font-family: Arial, sans-serif; }
+td.fa { direction: rtl; text-align: right; font-family: 'Vazirmatn', sans-serif; }
+th.de { direction: ltr; text-align: left; }
+th.fa { direction: rtl; text-align: right; }
+.verb-grid .de { text-align: left; }
+.line-de.de { direction: ltr; text-align: left; font-family: Arial, sans-serif; }
+.line-fa.fa { direction: rtl; text-align: right; font-family: 'Vazirmatn', sans-serif; }
+.phrase-de.de { direction: ltr; text-align: left; font-family: Arial, sans-serif; }
+.phrase-fa.fa { direction: rtl; text-align: right; }
+.phrase-use.fa { direction: rtl; text-align: right; }
+.qa-q.de { direction: ltr; text-align: left; font-family: Arial, sans-serif; }
+.qa-a.de { direction: ltr; text-align: left; font-family: Arial, sans-serif; }
+.qa-fa.fa { direction: rtl; text-align: right; }
+.qa-tip.fa { direction: rtl; text-align: right; }
+.num-de.de { direction: ltr; text-align: center; font-family: Arial, sans-serif; }
+.num-fa.fa { direction: rtl; text-align: center; }
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.tag-n { background: var(--blue-light); color: var(--blue-dark); }
+.tag-v { background: var(--teal-light); color: var(--teal); }
+.tag-a { background: var(--amber-light); color: var(--amber); }
+.tag-adv { background: var(--coral-light); color: var(--coral); }
+.tag-p { background: var(--purple-light); color: var(--purple); }
+
+.dialogue-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.dialogue-header {
+  background: var(--blue-dark);
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dialogue-body { padding: 12px 14px; }
+.line {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+.line:last-child { margin-bottom: 0; }
+.speaker {
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 28px;
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-align: center;
+}
+.sp-a { background: var(--blue-light); color: var(--blue-dark); }
+.sp-b { background: var(--teal-light); color: var(--teal); }
+.line-text { font-size: 13px; }
+.line-de { font-weight: 500; color: var(--text); }
+.line-fa { font-size: 11px; color: var(--text3); }
+
+.qa-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+.qa-q { font-weight: 600; color: var(--blue-dark); font-size: 13px; margin-bottom: 4px; }
+.qa-fa { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+.qa-a { font-size: 13px; color: var(--teal); }
+.qa-tip { font-size: 11px; color: var(--text3); margin-top: 4px; font-style: italic; }
+
+.verb-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.verb-title { font-size: 15px; font-weight: 700; color: var(--teal); margin-bottom: 2px; }
+.verb-meaning { font-size: 12px; color: var(--text3); margin-bottom: 8px; }
+.verb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.verb-cell {
+  background: var(--bg2);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.verb-cell .pro { color: var(--text3); font-size: 10px; }
+.verb-cell .form { font-weight: 600; color: var(--teal); }
+.verb-extra { font-size: 12px; color: var(--text2); border-top: 1px solid var(--border); padding-top: 6px; margin-top: 4px; }
+.verb-example { color: var(--blue-dark); font-style: italic; }
+
+.phrase-card {
+  background: #fff;
+  border-right: 3px solid var(--blue-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+}
+.phrase-de { font-size: 14px; font-weight: 600; color: var(--blue-dark); }
+.phrase-fa { font-size: 12px; color: var(--text2); }
+.phrase-use { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.vocab-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.vocab-word { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.vocab-meaning { font-size: 12px; color: var(--text3); }
+.vocab-note { font-size: 11px; color: var(--blue-dark); margin-top: 4px; background: var(--blue-light); padding: 3px 8px; border-radius: 4px; display: inline-block; }
+.vocab-ex { font-size: 11px; color: var(--text2); margin-top: 4px; font-style: italic; }
+
+.prep-tag-d { background: var(--teal-light); color: var(--teal); font-size: 10px; padding: 1px 6px; border-radius: 10px; font-weight: 700; }
+.prep-tag-a { background: var(--coral-light); color: var(--coral); font-size: 10px; padding: 1px 6px; border-radius: 10px; font-weight: 700; }
+.prep-tag-w { background: var(--purple-light); color: var(--purple); font-size: 10px; padding: 1px 6px; border-radius: 10px; font-weight: 700; }
+
+.highlight { background: #fff3cd; padding: 0 3px; border-radius: 3px; }
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+.num-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  text-align: center;
+}
+.num-de { font-size: 15px; font-weight: 700; color: var(--blue-dark); }
+.num-fa { font-size: 11px; color: var(--text3); }
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text3);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .content { padding: 0.75rem; }
+  .header h1 { font-size: 17px; }
+  .header p { font-size: 12px; }
+
+  .nav-btn { padding: 8px 10px; font-size: 11px; }
+
+  table { font-size: 12px; min-width: 0; width: 100%; }
+  th { padding: 6px 7px; font-size: 11px; }
+  td { padding: 6px 7px; font-size: 12px; }
+  .table-wrap { border-radius: 8px; overflow: hidden; overflow-x: auto; }
+
+  .table-wrap.card-mode table,
+  .table-wrap.card-mode thead,
+  .table-wrap.card-mode tbody,
+  .table-wrap.card-mode th,
+  .table-wrap.card-mode td,
+  .table-wrap.card-mode tr { display: block; }
+  .table-wrap.card-mode thead tr { display: none; }
+  .table-wrap.card-mode tr {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    padding: 6px 0;
+    overflow: hidden;
+  }
+  .table-wrap.card-mode tr:nth-child(even) { background: #fff; }
+  .table-wrap.card-mode tr:hover td { background: inherit; }
+  .table-wrap.card-mode td {
+    border-bottom: 1px solid var(--border);
+    padding: 5px 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .table-wrap.card-mode td:last-child { border-bottom: none; }
+  .table-wrap.card-mode td::before {
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    background: var(--blue-light);
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+  }
+
+  .verb-grid { grid-template-columns: repeat(2, 1fr); }
+  .verb-card { padding: 10px 12px; }
+  .verb-title { font-size: 14px; }
+
+  .section-title { font-size: 14px; }
+  .section-title .badge { font-size: 10px; }
+
+  .phrase-card { padding: 8px 10px; }
+  .phrase-de { font-size: 13px; }
+
+  .dialogue-body { padding: 10px; }
+  .line { gap: 6px; }
+  .line-text { font-size: 12px; }
+  .line-fa { font-size: 11px; }
+
+  .qa-card { padding: 8px 10px; }
+  .qa-q { font-size: 12px; }
+  .qa-a { font-size: 12px; }
+
+  .numbers-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 5px; }
+  .num-de { font-size: 13px; }
+
+  .grid-2 { grid-template-columns: 1fr; }
+
+  .tip-box { font-size: 11px; padding: 8px 10px; }
+  .search-bar input { font-size: 13px; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 13px; }
+  .header { padding: 1rem; }
+  .header h1 { font-size: 15px; }
+  table { font-size: 11px; }
+  th { font-size: 10px; padding: 5px 6px; }
+  td { font-size: 11px; padding: 5px 6px; }
+  .verb-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  .verb-cell { padding: 4px 6px; font-size: 11px; }
+  .numbers-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Menschen A1.2 — مرجع کامل فارسی</h1>
+  <p>واژگان، گرامر، مکالمه و سؤالات آزمون برای فارسی‌زبانان — ادامه A1.1</p>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="globalSearch" placeholder="جستجو به آلمانی یا فارسی..." oninput="doSearch(this.value)">
+</div>
+
+<div id="searchResults" class="search-results content"></div>
+
+<nav class="nav" id="mainNav">
+  <button class="nav-btn active" onclick="switchTab('nomen',this)">اسم‌ها</button>
+  <button class="nav-btn" onclick="switchTab('verben',this)">فعل‌ها و Perfekt</button>
+  <button class="nav-btn" onclick="switchTab('pronomen',this)">ضمایر</button>
+  <button class="nav-btn" onclick="switchTab('adjektive',this)">مقایسه صفت‌ها</button>
+  <button class="nav-btn" onclick="switchTab('wegbeschreibung',this)">جهت و تاریخ</button>
+  <button class="nav-btn" onclick="switchTab('redemittel',this)">عبارات مهم</button>
+  <button class="nav-btn" onclick="switchTab('nebensaetze',this)">جمله وابسته</button>
+  <button class="nav-btn" onclick="switchTab('dialoge',this)">مکالمه‌ها</button>
+  <button class="nav-btn" onclick="switchTab('fragen',this)">سؤالات آزمون</button>
+  <button class="nav-btn" onclick="switchTab('top100',this)">۱۰۰ واژه بعدی</button>
+</nav>
+
+<div class="content">
+
+<!-- ===== NOMEN ===== -->
+<div class="tab-panel active" id="tab-nomen">
+  <div class="tip-box">این تب اسم‌های جدید A1.2 است — روی موضوعاتی که در A1.1 نبودند تمرکز شده: لباس، بدن، سلامتی، شهر و فراغت.</div>
+
+  <div class="section-title">لباس و رنگ‌ها <span class="badge">Kleidung & Farben</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">اسم</th><th class="fa">جمع</th><th class="fa">معنی</th><th class="de">مثال</th><th class="fa">نکته</th></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Hose</td><td class="de" data-label="جمع">die Hosen</td><td class="fa" data-label="معنی">شلوار</td><td class="de" data-label="مثال">Die Hose ist blau.</td><td class="fa" data-label="نکته">مؤنث</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Hemd</td><td class="de" data-label="جمع">die Hemden</td><td class="fa" data-label="معنی">پیراهن (مردانه)</td><td class="de" data-label="مثال">Das Hemd ist weiß.</td><td class="fa" data-label="نکته">خنثی</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Pullover</td><td class="de" data-label="جمع">die Pullover</td><td class="fa" data-label="معنی">پلیور</td><td class="de" data-label="مثال">Der Pullover ist warm.</td><td class="fa" data-label="نکته">جمع بدون تغییر</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Jacke</td><td class="de" data-label="جمع">die Jacken</td><td class="fa" data-label="معنی">ژاکت / کاپشن</td><td class="de" data-label="مثال">Die Jacke ist neu.</td><td class="fa" data-label="نکته">مؤنث</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Schuh</td><td class="de" data-label="جمع">die Schuhe</td><td class="fa" data-label="معنی">کفش</td><td class="de" data-label="مثال">Die Schuhe sind schwarz.</td><td class="fa" data-label="نکته">معمولاً جمع</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> T-Shirt</td><td class="de" data-label="جمع">die T-Shirts</td><td class="fa" data-label="معنی">تی‌شرت</td><td class="de" data-label="مثال">Das T-Shirt ist rot.</td><td class="fa" data-label="نکته">خنثی</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Rock</td><td class="de" data-label="جمع">die Röcke</td><td class="fa" data-label="معنی">دامن</td><td class="de" data-label="مثال">Der Rock ist kurz.</td><td class="fa" data-label="نکته">Umlaut در جمع</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Kleid</td><td class="de" data-label="جمع">die Kleider</td><td class="fa" data-label="معنی">لباس زنانه (پیراهن بلند)</td><td class="de" data-label="مثال">Das Kleid ist schön.</td><td class="fa" data-label="نکته">خنثی</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Mütze</td><td class="de" data-label="جمع">die Mützen</td><td class="fa" data-label="معنی">کلاه</td><td class="de" data-label="مثال">Im Winter trage ich eine Mütze.</td><td class="fa" data-label="نکته">مؤنث</td></tr>
+    <tr><td class="de" data-label="اسم">Farben: <strong>rot, blau, grün, gelb, schwarz, weiß, grau, braun</strong></td><td class="de" data-label="جمع">—</td><td class="fa" data-label="معنی">قرمز، آبی، سبز، زرد، سیاه، سفید، خاکستری، قهوه‌ای</td><td class="de" data-label="مثال">Ich mag die blaue Jacke.</td><td class="fa" data-label="نکته">صفت رنگ قبل از اسم تغییر می‌کند</td></tr>
+  </table></div>
+
+  <div class="section-title">بدن <span class="badge">Körperteile</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">اسم</th><th class="fa">جمع</th><th class="fa">معنی</th><th class="de">مثال</th></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Kopf</td><td class="de" data-label="جمع">die Köpfe</td><td class="fa" data-label="معنی">سر</td><td class="de" data-label="مثال">Mein Kopf tut weh.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Bauch</td><td class="de" data-label="جمع">die Bäuche</td><td class="fa" data-label="معنی">شکم</td><td class="de" data-label="مثال">Der Bauch tut weh.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Hals</td><td class="de" data-label="جمع">die Hälse</td><td class="fa" data-label="معنی">گلو / گردن</td><td class="de" data-label="مثال">Mein Hals tut weh.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Rücken</td><td class="de" data-label="جمع">die Rücken</td><td class="fa" data-label="معنی">کمر / پشت</td><td class="de" data-label="مثال">Der Rücken tut weh.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Bein</td><td class="de" data-label="جمع">die Beine</td><td class="fa" data-label="معنی">پا (ساق)</td><td class="de" data-label="مثال">Das Bein ist gebrochen.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Arm</td><td class="de" data-label="جمع">die Arme</td><td class="fa" data-label="معنی">بازو</td><td class="de" data-label="مثال">Der Arm tut weh.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Auge</td><td class="de" data-label="جمع">die Augen</td><td class="fa" data-label="معنی">چشم</td><td class="de" data-label="مثال">Die Augen sind grün.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Hand</td><td class="de" data-label="جمع">die Hände</td><td class="fa" data-label="معنی">دست</td><td class="de" data-label="مثال">Die Hand ist kalt.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Zahn</td><td class="de" data-label="جمع">die Zähne</td><td class="fa" data-label="معنی">دندان</td><td class="de" data-label="مثال">Der Zahn tut weh.</td></tr>
+  </table></div>
+
+  <div class="section-title">سلامتی و پیش دکتر <span class="badge">Gesundheit & Beim Arzt</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">اسم</th><th class="fa">معنی</th><th class="de">مثال</th></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Schmerzen (Pl.)</td><td class="fa" data-label="معنی">درد</td><td class="de" data-label="مثال">Ich habe Kopfschmerzen.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Erkältung</td><td class="fa" data-label="معنی">سرماخوردگی</td><td class="de" data-label="مثال">Ich habe eine Erkältung.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Fieber</td><td class="fa" data-label="معنی">تب</td><td class="de" data-label="مثال">Ich habe Fieber.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Tablette</td><td class="fa" data-label="معنی">قرص</td><td class="de" data-label="مثال">Nehmen Sie diese Tablette.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Rezept</td><td class="fa" data-label="معنی">نسخه</td><td class="de" data-label="مثال">Hier ist Ihr Rezept.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Apotheke</td><td class="fa" data-label="معنی">داروخانه</td><td class="de" data-label="مثال">Die Apotheke ist um die Ecke.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Termin</td><td class="fa" data-label="معنی">وقت ملاقات / نوبت</td><td class="de" data-label="مثال">Ich habe einen Termin um 10 Uhr.</td></tr>
+  </table></div>
+
+  <div class="section-title">شهر و ساختمان‌ها <span class="badge">Stadt & Gebäude</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">اسم</th><th class="fa">جمع</th><th class="fa">معنی</th><th class="de">مثال</th></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Ecke</td><td class="de" data-label="جمع">die Ecken</td><td class="fa" data-label="معنی">گوشه / نبش</td><td class="de" data-label="مثال">Die Bank ist an der Ecke.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Ampel</td><td class="de" data-label="جمع">die Ampeln</td><td class="fa" data-label="معنی">چراغ راهنما</td><td class="de" data-label="مثال">An der Ampel links.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Kreuzung</td><td class="de" data-label="جمع">die Kreuzungen</td><td class="fa" data-label="معنی">تقاطع</td><td class="de" data-label="مثال">An der Kreuzung rechts.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Platz</td><td class="de" data-label="جمع">die Plätze</td><td class="fa" data-label="معنی">میدان</td><td class="de" data-label="مثال">Der Marktplatz ist zentral.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Kino</td><td class="de" data-label="جمع">die Kinos</td><td class="fa" data-label="معنی">سینما</td><td class="de" data-label="مثال">Wir gehen ins Kino.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Museum</td><td class="de" data-label="جمع">die Museen</td><td class="fa" data-label="معنی">موزه</td><td class="de" data-label="مثال">Das Museum ist geöffnet.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Kirche</td><td class="de" data-label="جمع">die Kirchen</td><td class="fa" data-label="معنی">کلیسا</td><td class="de" data-label="مثال">Die Kirche ist alt.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Park</td><td class="de" data-label="جمع">die Parks</td><td class="fa" data-label="معنی">پارک</td><td class="de" data-label="مثال">Ich gehe durch den Park.</td></tr>
+  </table></div>
+
+  <div class="section-title">فراغت و سرگرمی <span class="badge">Freizeit & Hobbys</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">اسم</th><th class="fa">معنی</th><th class="de">مثال</th></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Sport</td><td class="fa" data-label="معنی">ورزش</td><td class="de" data-label="مثال">Ich mache gern Sport.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Fahrrad</td><td class="fa" data-label="معنی">دوچرخه</td><td class="de" data-label="مثال">Ich fahre gern Fahrrad.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Konzert</td><td class="fa" data-label="معنی">کنسرت</td><td class="de" data-label="مثال">Wir gehen ins Konzert.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-die">die</span> Party</td><td class="fa" data-label="معنی">مهمانی</td><td class="de" data-label="مثال">Am Samstag gibt es eine Party.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-der">der</span> Ausflug</td><td class="fa" data-label="معنی">گشت / پیک‌نیک</td><td class="de" data-label="مثال">Wir machen einen Ausflug.</td></tr>
+    <tr><td class="de" data-label="اسم"><span class="art-das">das</span> Hobby</td><td class="fa" data-label="معنی">سرگرمی</td><td class="de" data-label="مثال">Mein Hobby ist Lesen.</td></tr>
+  </table></div>
+</div>
+
+<!-- ===== VERBEN ===== -->
+<div class="tab-panel" id="tab-verben">
+  <div class="tip-box">قاعده Perfekt: فعل کمکی (haben/sein) در جایگاه دوم + Partizip II در آخر جمله. اکثر فعل‌ها با <strong>haben</strong>؛ فعل‌های حرکتی/تغییر حالت با <strong>sein</strong>.</div>
+
+  <div class="section-title">قاعده haben یا sein؟ <span class="badge">Perfekt-Regel</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">قاعده</th><th class="fa">توضیح</th><th class="de">مثال</th></tr>
+    <tr><td class="de" data-label="قاعده"><strong>sein</strong></td><td class="fa" data-label="توضیح">حرکت از جایی به جای دیگر (Bewegung)</td><td class="de" data-label="مثال">Ich <strong>bin</strong> nach Berlin <strong>gefahren</strong>.</td></tr>
+    <tr><td class="de" data-label="قاعده"><strong>sein</strong></td><td class="fa" data-label="توضیح">تغییر حالت (Zustandswechsel)</td><td class="de" data-label="مثال">Er <strong>ist</strong> aufgewacht.</td></tr>
+    <tr><td class="de" data-label="قاعده"><strong>sein</strong></td><td class="fa" data-label="توضیح">sein و bleiben همیشه استثنا</td><td class="de" data-label="مثال">Ich <strong>bin</strong> zu Hause <strong>geblieben</strong>.</td></tr>
+    <tr><td class="de" data-label="قاعده"><strong>haben</strong></td><td class="fa" data-label="توضیح">بقیه فعل‌ها (اکثریت)</td><td class="de" data-label="مثال">Ich <strong>habe</strong> Deutsch <strong>gelernt</strong>.</td></tr>
+  </table></div>
+
+  <div class="section-title">فعل‌های پرکاربرد در Perfekt <span class="badge">A1.2</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">فعل</th><th class="fa">معنی</th><th class="de">Perfekt</th><th class="de">مثال</th></tr>
+    <tr><td class="de" data-label="فعل">aufstehen</td><td class="fa" data-label="معنی">بلند شدن</td><td class="de" data-label="Perfekt">ist aufgestanden</td><td class="de" data-label="مثال">Ich bin um 7 Uhr aufgestanden.</td></tr>
+    <tr><td class="de" data-label="فعل">aufwachen</td><td class="fa" data-label="معنی">بیدار شدن</td><td class="de" data-label="Perfekt">ist aufgewacht</td><td class="de" data-label="مثال">Ich bin spät aufgewacht.</td></tr>
+    <tr><td class="de" data-label="فعل">einschlafen</td><td class="fa" data-label="معنی">خوابیدن</td><td class="de" data-label="Perfekt">ist eingeschlafen</td><td class="de" data-label="مثال">Das Kind ist eingeschlafen.</td></tr>
+    <tr><td class="de" data-label="فعل">bleiben</td><td class="fa" data-label="معنی">ماندن</td><td class="de" data-label="Perfekt">ist geblieben</td><td class="de" data-label="مثال">Wir sind zu Hause geblieben.</td></tr>
+    <tr><td class="de" data-label="فعل">passieren</td><td class="fa" data-label="معنی">اتفاق افتادن</td><td class="de" data-label="Perfekt">ist passiert</td><td class="de" data-label="مثال">Was ist passiert?</td></tr>
+    <tr><td class="de" data-label="فعل">treffen</td><td class="fa" data-label="معنی">ملاقات کردن</td><td class="de" data-label="Perfekt">hat getroffen</td><td class="de" data-label="مثال">Ich habe meinen Freund getroffen.</td></tr>
+    <tr><td class="de" data-label="فعل">kaufen</td><td class="fa" data-label="معنی">خریدن</td><td class="de" data-label="Perfekt">hat gekauft</td><td class="de" data-label="مثال">Ich habe eine Jacke gekauft.</td></tr>
+    <tr><td class="de" data-label="فعل">kochen</td><td class="fa" data-label="معنی">آشپزی کردن</td><td class="de" data-label="Perfekt">hat gekocht</td><td class="de" data-label="مثال">Sie hat Suppe gekocht.</td></tr>
+    <tr><td class="de" data-label="فعل">besuchen</td><td class="fa" data-label="معنی">ملاقات رفتن / بازدید کردن</td><td class="de" data-label="Perfekt">hat besucht</td><td class="de" data-label="مثال">Ich habe meine Familie besucht.</td></tr>
+    <tr><td class="de" data-label="فعل">tanzen</td><td class="fa" data-label="معنی">رقصیدن</td><td class="de" data-label="Perfekt">hat getanzt</td><td class="de" data-label="مثال">Wir haben getanzt.</td></tr>
+    <tr><td class="de" data-label="فعل">feiern</td><td class="fa" data-label="معنی">جشن گرفتن</td><td class="de" data-label="Perfekt">hat gefeiert</td><td class="de" data-label="مثال">Wir haben den Geburtstag gefeiert.</td></tr>
+    <tr><td class="de" data-label="فعل">fliegen</td><td class="fa" data-label="معنی">پرواز کردن</td><td class="de" data-label="Perfekt">ist geflogen</td><td class="de" data-label="مثال">Ich bin nach Iran geflogen.</td></tr>
+  </table></div>
+
+  <div class="section-title">فعل‌های جداشدنی بیشتر <span class="badge">Trennbare Verben</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">فعل</th><th class="fa">معنی</th><th class="de">مثال</th><th class="de">Perfekt</th></tr>
+    <tr><td class="de" data-label="فعل">einsteigen</td><td class="fa" data-label="معنی">سوار شدن</td><td class="de" data-label="مثال">Ich steige in den Bus ein.</td><td class="de" data-label="Perfekt">ist eingestiegen</td></tr>
+    <tr><td class="de" data-label="فعل">aussteigen</td><td class="fa" data-label="معنی">پیاده شدن</td><td class="de" data-label="مثال">Ich steige am Bahnhof aus.</td><td class="de" data-label="Perfekt">ist ausgestiegen</td></tr>
+    <tr><td class="de" data-label="فعل">umsteigen</td><td class="fa" data-label="معنی">تعویض وسیله نقلیه</td><td class="de" data-label="مثال">Ich steige in Wien um.</td><td class="de" data-label="Perfekt">ist umgestiegen</td></tr>
+    <tr><td class="de" data-label="فعل">anziehen</td><td class="fa" data-label="معنی">پوشیدن</td><td class="de" data-label="مثال">Ich ziehe die Jacke an.</td><td class="de" data-label="Perfekt">hat angezogen</td></tr>
+    <tr><td class="de" data-label="فعل">ausziehen</td><td class="fa" data-label="معنی">درآوردن (لباس)</td><td class="de" data-label="مثال">Ich ziehe die Schuhe aus.</td><td class="de" data-label="Perfekt">hat ausgezogen</td></tr>
+    <tr><td class="de" data-label="فعل">einladen</td><td class="fa" data-label="معنی">دعوت کردن</td><td class="de" data-label="مثال">Ich lade dich ein.</td><td class="de" data-label="Perfekt">hat eingeladen</td></tr>
+    <tr><td class="de" data-label="فعل">mitbringen</td><td class="fa" data-label="معنی">همراه آوردن</td><td class="de" data-label="مثال">Bring bitte einen Kuchen mit.</td><td class="de" data-label="Perfekt">hat mitgebracht</td></tr>
+    <tr><td class="de" data-label="فعل">fernsehen</td><td class="fa" data-label="معنی">تلویزیون دیدن</td><td class="de" data-label="مثال">Ich sehe abends fern.</td><td class="de" data-label="Perfekt">hat ferngesehen</td></tr>
+  </table></div>
+
+  <div class="section-title">فعل‌های انعکاسی <span class="badge">Reflexive Verben</span></div>
+  <div class="tip-box">ضمیر انعکاسی: mich/dich/sich/uns/euch/sich — بعد از فعل می‌آید: Ich <strong>freue mich</strong>.</div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">فعل</th><th class="fa">معنی</th><th class="de">مثال</th></tr>
+    <tr><td class="de" data-label="فعل">sich freuen</td><td class="fa" data-label="معنی">خوشحال شدن</td><td class="de" data-label="مثال">Ich freue mich auf das Fest.</td></tr>
+    <tr><td class="de" data-label="فعل">sich fühlen</td><td class="fa" data-label="معنی">احساس کردن</td><td class="de" data-label="مثال">Ich fühle mich nicht gut.</td></tr>
+    <tr><td class="de" data-label="فعل">sich anziehen</td><td class="fa" data-label="معنی">لباس پوشیدن</td><td class="de" data-label="مثال">Ich ziehe mich schnell an.</td></tr>
+    <tr><td class="de" data-label="فعل">sich waschen</td><td class="fa" data-label="معنی">خود را شستن</td><td class="de" data-label="مثال">Ich wasche mich jeden Morgen.</td></tr>
+    <tr><td class="de" data-label="فعل">sich treffen</td><td class="fa" data-label="معنی">همدیگر را دیدن</td><td class="de" data-label="مثال">Wir treffen uns um 5 Uhr.</td></tr>
+    <tr><td class="de" data-label="فعل">sich ausruhen</td><td class="fa" data-label="معنی">استراحت کردن</td><td class="de" data-label="مثال">Am Wochenende ruhe ich mich aus.</td></tr>
+  </table></div>
+</div>
+
+<!-- ===== PRONOMEN ===== -->
+<div class="tab-panel" id="tab-pronomen">
+  <div class="tip-box">در A1.1 فقط حالت Nominativ ضمایر را دیدید. حالا Akkusativ و Dativ اضافه می‌شود — این‌ها برای هر جمله‌ی روزمره لازمند.</div>
+
+  <div class="section-title">ضمایر شخصی <span class="badge">Personalpronomen</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="de">Nominativ</th><th class="de">Akkusativ</th><th class="de">Dativ</th><th class="fa">معنی</th></tr>
+    <tr><td class="de" data-label="Nominativ">ich</td><td class="de" data-label="Akkusativ">mich</td><td class="de" data-label="Dativ">mir</td><td class="fa" data-label="معنی">من</td></tr>
+    <tr><td class="de" data-label="Nominativ">du</td><td class="de" data-label="Akkusativ">dich</td><td class="de" data-label="Dativ">dir</td><td class="fa" data-label="معنی">تو</td></tr>
+    <tr><td class="de" data-label="Nominativ">er</td><td class="de" data-label="Akkusativ">ihn</td><td class="de" data-label="Dativ">ihm</td><td class="fa" data-label="معنی">او (مذکر)</td></tr>
+    <tr><td class="de" data-label="Nominativ">sie</td><td class="de" data-label="Akkusativ">sie</td><td class="de" data-label="Dativ">ihr</td><td class="fa" data-label="معنی">او (مؤنث)</td></tr>
+    <tr><td class="de" data-label="Nominativ">es</td><td class="de" data-label="Akkusativ">es</td><td class="de" data-label="Dativ">ihm</td><td class="fa" data-label="معنی">آن (خنثی)</td></tr>
+    <tr><td class="de" data-label="Nominativ">wir</td><td class="de" data-label="Akkusativ">uns</td><td class="de" data-label="Dativ">uns</td><td class="fa" data-label="معنی">ما</td></tr>
+    <tr><td class="de" data-label="Nominativ">ihr</td><td class="de" data-label="Akkusativ">euch</td><td class="de" data-label="Dativ">euch</td><td class="fa" data-label="معنی">شما (جمع، غیررسمی)</td></tr>
+    <tr><td class="de" data-label="Nominativ">sie / Sie</td><td class="de" data-label="Akkusativ">sie / Sie</td><td class="de" data-label="Dativ">ihnen / Ihnen</td><td class="fa" data-label="معنی">آنها / شما (رسمی)</td></tr>
+  </table></div>
+  <div class="tip-box">مثال Akkusativ: Ich sehe <strong>dich</strong>. — مثال Dativ: Das Buch gehört <strong>mir</strong>. / Er hilft <strong>mir</strong>.</div>
+
+  <div class="section-title">ضمایر ملکی <span class="badge">Possessivpronomen</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">ضمیر</th><th class="fa">معنی</th><th class="de">Nom. (der)</th><th class="de">Nom. (die)</th><th class="de">Nom. (das)</th></tr>
+    <tr><td class="de" data-label="ضمیر">mein</td><td class="fa" data-label="معنی">مال من</td><td class="de" data-label="Nom. (der)">mein Vater</td><td class="de" data-label="Nom. (die)">meine Mutter</td><td class="de" data-label="Nom. (das)">mein Kind</td></tr>
+    <tr><td class="de" data-label="ضمیر">dein</td><td class="fa" data-label="معنی">مال تو</td><td class="de" data-label="Nom. (der)">dein Bruder</td><td class="de" data-label="Nom. (die)">deine Schwester</td><td class="de" data-label="Nom. (das)">dein Buch</td></tr>
+    <tr><td class="de" data-label="ضمیر">sein</td><td class="fa" data-label="معنی">مال او (مذکر)</td><td class="de" data-label="Nom. (der)">sein Sohn</td><td class="de" data-label="Nom. (die)">seine Tochter</td><td class="de" data-label="Nom. (das)">sein Auto</td></tr>
+    <tr><td class="de" data-label="ضمیر">ihr</td><td class="fa" data-label="معنی">مال او (مؤنث)</td><td class="de" data-label="Nom. (der)">ihr Mann</td><td class="de" data-label="Nom. (die)">ihre Tasche</td><td class="de" data-label="Nom. (das)">ihr Haus</td></tr>
+    <tr><td class="de" data-label="ضمیر">unser</td><td class="fa" data-label="معنی">مال ما</td><td class="de" data-label="Nom. (der)">unser Lehrer</td><td class="de" data-label="Nom. (die)">unsere Schule</td><td class="de" data-label="Nom. (das)">unser Zimmer</td></tr>
+    <tr><td class="de" data-label="ضمیر">euer</td><td class="fa" data-label="معنی">مال شما (جمع)</td><td class="de" data-label="Nom. (der)">euer Garten</td><td class="de" data-label="Nom. (die)">eure Wohnung</td><td class="de" data-label="Nom. (das)">euer Auto</td></tr>
+    <tr><td class="de" data-label="ضمیر">ihr / Ihr</td><td class="fa" data-label="معنی">مال آنها / شما (رسمی)</td><td class="de" data-label="Nom. (der)">ihr Chef</td><td class="de" data-label="Nom. (die)">ihre Firma</td><td class="de" data-label="Nom. (das)">ihr Büro</td></tr>
+  </table></div>
+
+  <div class="section-title">Akkusativ و Dativ ضمایر ملکی <span class="badge">مهم برای جمله‌سازی</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">حالت</th><th class="de">مثال (mein)</th><th class="fa">توضیح</th></tr>
+    <tr><td class="fa" data-label="حالت">Akkusativ (der→en)</td><td class="de" data-label="مثال (mein)">Ich sehe meinen Vater.</td><td class="fa" data-label="توضیح">der-کلمات در Akk یک -en می‌گیرند</td></tr>
+    <tr><td class="fa" data-label="حالت">Akkusativ (die)</td><td class="de" data-label="مثال (mein)">Ich sehe meine Mutter.</td><td class="fa" data-label="توضیح">die بدون تغییر</td></tr>
+    <tr><td class="fa" data-label="حالت">Akkusativ (das)</td><td class="de" data-label="مثال (mein)">Ich sehe mein Kind.</td><td class="fa" data-label="توضیح">das بدون تغییر</td></tr>
+    <tr><td class="fa" data-label="حالت">Dativ (der/das)</td><td class="de" data-label="مثال (mein)">Ich helfe meinem Vater.</td><td class="fa" data-label="توضیح">-em برای der/das</td></tr>
+    <tr><td class="fa" data-label="حالت">Dativ (die)</td><td class="de" data-label="مثال (mein)">Ich helfe meiner Mutter.</td><td class="fa" data-label="توضیح">-er برای die</td></tr>
+  </table></div>
+</div>
+
+<!-- ===== ADJEKTIVE ===== -->
+<div class="tab-panel" id="tab-adjektive">
+  <div class="tip-box">مقایسه در آلمانی: مثبت (groß) → تفضیلی (größer) → عالی (am größten). خیلی از صفت‌ها Umlaut می‌گیرند!</div>
+
+  <div class="section-title">Komparativ & Superlativ <span class="badge">مقایسه صفت‌ها</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">صفت</th><th class="fa">معنی</th><th class="de">Komparativ</th><th class="de">Superlativ</th><th class="de">مثال</th></tr>
+    <tr><td class="de" data-label="صفت">groß</td><td class="fa" data-label="معنی">بزرگ</td><td class="de" data-label="Komparativ">größer</td><td class="de" data-label="Superlativ">am größten</td><td class="de" data-label="مثال">Berlin ist größer als Bonn.</td></tr>
+    <tr><td class="de" data-label="صفت">klein</td><td class="fa" data-label="معنی">کوچک</td><td class="de" data-label="Komparativ">kleiner</td><td class="de" data-label="Superlativ">am kleinsten</td><td class="de" data-label="مثال">Mein Zimmer ist kleiner.</td></tr>
+    <tr><td class="de" data-label="صفت">alt</td><td class="fa" data-label="معنی">پیر / قدیمی</td><td class="de" data-label="Komparativ">älter</td><td class="de" data-label="Superlativ">am ältesten</td><td class="de" data-label="مثال">Er ist älter als ich.</td></tr>
+    <tr><td class="de" data-label="صفت">jung</td><td class="fa" data-label="معنی">جوان</td><td class="de" data-label="Komparativ">jünger</td><td class="de" data-label="Superlativ">am jüngsten</td><td class="de" data-label="مثال">Sie ist jünger.</td></tr>
+    <tr><td class="de" data-label="صفت">gut</td><td class="fa" data-label="معنی">خوب</td><td class="de" data-label="Komparativ">besser</td><td class="de" data-label="Superlativ">am besten</td><td class="de" data-label="مثال">Das Essen hier ist besser.</td></tr>
+    <tr><td class="de" data-label="صفت">viel</td><td class="fa" data-label="معنی">زیاد</td><td class="de" data-label="Komparativ">mehr</td><td class="de" data-label="Superlativ">am meisten</td><td class="de" data-label="مثال">Ich habe mehr Zeit.</td></tr>
+    <tr><td class="de" data-label="صفت">gern</td><td class="fa" data-label="معنی">با میل</td><td class="de" data-label="Komparativ">lieber</td><td class="de" data-label="Superlativ">am liebsten</td><td class="de" data-label="مثال">Ich trinke lieber Tee.</td></tr>
+    <tr><td class="de" data-label="صفت">teuer</td><td class="fa" data-label="معنی">گران</td><td class="de" data-label="Komparativ">teurer</td><td class="de" data-label="Superlativ">am teuersten</td><td class="de" data-label="مثال">Das Auto ist teurer.</td></tr>
+    <tr><td class="de" data-label="صفت">schnell</td><td class="fa" data-label="معنی">سریع</td><td class="de" data-label="Komparativ">schneller</td><td class="de" data-label="Superlativ">am schnellsten</td><td class="de" data-label="مثال">Der Zug ist am schnellsten.</td></tr>
+    <tr><td class="de" data-label="صفت">warm</td><td class="fa" data-label="معنی">گرم</td><td class="de" data-label="Komparativ">wärmer</td><td class="de" data-label="Superlativ">am wärmsten</td><td class="de" data-label="مثال">Im Sommer ist es wärmer.</td></tr>
+  </table></div>
+  <div class="tip-box">ساختار مقایسه‌ای: X ist <strong>Komparativ</strong> + als + Y → Berlin ist größer <strong>als</strong> Bonn. (als = «از» در مقایسه)</div>
+</div>
+
+<!-- ===== WEGBESCHREIBUNG ===== -->
+<div class="tab-panel" id="tab-wegbeschreibung">
+  <div class="section-title">جهت‌یابی در شهر <span class="badge">Wegbeschreibung</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="de">عبارت</th><th class="fa">معنی</th><th class="de">مثال</th></tr>
+    <tr><td class="de" data-label="عبارت">geradeaus</td><td class="fa" data-label="معنی">مستقیم</td><td class="de" data-label="مثال">Gehen Sie geradeaus.</td></tr>
+    <tr><td class="de" data-label="عبارت">links / rechts</td><td class="fa" data-label="معنی">چپ / راست</td><td class="de" data-label="مثال">Dann links, dann rechts.</td></tr>
+    <tr><td class="de" data-label="عبارت">an der Ampel</td><td class="fa" data-label="معنی">دم چراغ راهنما</td><td class="de" data-label="مثال">An der Ampel links abbiegen.</td></tr>
+    <tr><td class="de" data-label="عبارت">abbiegen</td><td class="fa" data-label="معنی">پیچیدن</td><td class="de" data-label="مثال">Biegen Sie rechts ab.</td></tr>
+    <tr><td class="de" data-label="عبارت">über die Straße</td><td class="fa" data-label="معنی">از خیابان رد شدن</td><td class="de" data-label="مثال">Gehen Sie über die Straße.</td></tr>
+    <tr><td class="de" data-label="عبارت">zu Fuß</td><td class="fa" data-label="معنی">پیاده</td><td class="de" data-label="مثال">Zu Fuß sind es 5 Minuten.</td></tr>
+    <tr><td class="de" data-label="عبارت">gegenüber von</td><td class="fa" data-label="معنی">روبروی</td><td class="de" data-label="مثال">Die Post ist gegenüber vom Bahnhof.</td></tr>
+    <tr><td class="de" data-label="عبارت">neben / zwischen</td><td class="fa" data-label="معنی">کنار / بین</td><td class="de" data-label="مثال">Das Café ist neben der Bank.</td></tr>
+  </table></div>
+
+  <div class="section-title">اعداد ترتیبی <span class="badge">Ordnungszahlen</span></div>
+  <div class="tip-box">اعداد ۱ تا ۱۹: پسوند -te | از ۲۰ به بعد: پسوند -ste. مثال: der erste, der zweite... der zwanzigste</div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="de">عدد</th><th class="de">ترتیبی</th><th class="fa">معنی</th></tr>
+    <tr><td class="de" data-label="عدد">1</td><td class="de" data-label="ترتیبی">der erste</td><td class="fa" data-label="معنی">اول</td></tr>
+    <tr><td class="de" data-label="عدد">2</td><td class="de" data-label="ترتیبی">der zweite</td><td class="fa" data-label="معنی">دوم</td></tr>
+    <tr><td class="de" data-label="عدد">3</td><td class="de" data-label="ترتیبی">der dritte</td><td class="fa" data-label="معنی">سوم</td></tr>
+    <tr><td class="de" data-label="عدد">7</td><td class="de" data-label="ترتیبی">der siebte</td><td class="fa" data-label="معنی">هفتم</td></tr>
+    <tr><td class="de" data-label="عدد">8</td><td class="de" data-label="ترتیبی">der achte</td><td class="fa" data-label="معنی">هشتم</td></tr>
+    <tr><td class="de" data-label="عدد">20</td><td class="de" data-label="ترتیبی">der zwanzigste</td><td class="fa" data-label="معنی">بیستم</td></tr>
+    <tr><td class="de" data-label="عدد">31</td><td class="de" data-label="ترتیبی">der einunddreißigste</td><td class="fa" data-label="معنی">سی‌ویکم</td></tr>
+  </table></div>
+
+  <div class="section-title">تاریخ گفتن <span class="badge">Datum</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="de">سؤال</th><th class="de">جواب</th><th class="fa">معنی</th></tr>
+    <tr><td class="de" data-label="سؤال">Der Wievielte ist heute?</td><td class="de" data-label="جواب">Heute ist der 4. Juli.</td><td class="fa" data-label="معنی">امروز چندمه؟ — امروز چهارم جولای است.</td></tr>
+    <tr><td class="de" data-label="سؤال">Wann hast du Geburtstag?</td><td class="de" data-label="جواب">Am 12. Mai.</td><td class="fa" data-label="معنی">تولدت کیه؟ — دوازدهم مه.</td></tr>
+    <tr><td class="de" data-label="سؤال">—</td><td class="de" data-label="جواب">am + عدد ترتیبی + Monat</td><td class="fa" data-label="معنی">ساختار کلی برای گفتن تاریخ</td></tr>
+  </table></div>
+</div>
+
+<!-- ===== REDEMITTEL ===== -->
+<div class="tab-panel" id="tab-redemittel">
+  <div class="section-title">خرید لباس <span class="badge">Kleidung kaufen</span></div>
+  <div class="phrase-card"><div class="phrase-de de">Kann ich Ihnen helfen?</div><div class="phrase-fa fa">می‌تونم کمک کنم؟</div><div class="phrase-use fa">فروشنده به مشتری</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Ich suche eine Jacke.</div><div class="phrase-fa fa">دنبال یک ژاکت می‌گردم.</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Welche Größe haben Sie?</div><div class="phrase-fa fa">چه سایزی می‌خواهید؟</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Kann ich das anprobieren?</div><div class="phrase-fa fa">می‌تونم امتحان کنم (پرو)؟</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Das passt mir nicht. / Das passt gut.</div><div class="phrase-fa fa">اندازه من نیست / خوب می‌شینه.</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Was kostet das?</div><div class="phrase-fa fa">قیمتش چقدره؟</div></div>
+
+  <div class="section-title">پیش دکتر <span class="badge">Beim Arzt</span></div>
+  <div class="phrase-card"><div class="phrase-de de">Was fehlt Ihnen?</div><div class="phrase-fa fa">چه مشکلی دارید؟</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Ich habe Kopfschmerzen / Bauchschmerzen.</div><div class="phrase-fa fa">سردرد / شکم‌درد دارم.</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Seit wann haben Sie diese Schmerzen?</div><div class="phrase-fa fa">از کی این درد رو دارید؟</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Nehmen Sie diese Tablette dreimal täglich.</div><div class="phrase-fa fa">این قرص رو روزی سه بار بخورید.</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Gute Besserung!</div><div class="phrase-fa fa">زودتر خوب بشید!</div></div>
+
+  <div class="section-title">جهت‌یابی <span class="badge">Wegbeschreibung</span></div>
+  <div class="phrase-card"><div class="phrase-de de">Entschuldigung, wie komme ich zum Bahnhof?</div><div class="phrase-fa fa">ببخشید، چطور به ایستگاه قطار برسم؟</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Gehen Sie geradeaus und dann links.</div><div class="phrase-fa fa">مستقیم برید و بعد چپ.</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Ist das weit von hier?</div><div class="phrase-fa fa">از اینجا دوره؟</div></div>
+
+  <div class="section-title">دعوت و قرار <span class="badge">Einladung & Verabredung</span></div>
+  <div class="phrase-card"><div class="phrase-de de">Hast du am Samstag Zeit?</div><div class="phrase-fa fa">شنبه وقت داری؟</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Ich möchte dich zu meiner Party einladen.</div><div class="phrase-fa fa">می‌خوام به مهمونیم دعوتت کنم.</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Gern! / Leider habe ich keine Zeit.</div><div class="phrase-fa fa">با کمال میل! / متأسفانه وقت ندارم.</div></div>
+  <div class="phrase-card"><div class="phrase-de de">Wo treffen wir uns?</div><div class="phrase-fa fa">کجا همدیگر رو ببینیم؟</div></div>
+</div>
+
+<!-- ===== NEBENSAETZE ===== -->
+<div class="tab-panel" id="tab-nebensaetze">
+  <div class="tip-box">در جمله وابسته، فعل به آخر جمله می‌رود! این مهم‌ترین قانون A1.2 است.</div>
+
+  <div class="section-title">weil <span class="badge">چون / زیرا</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="de">جمله اصلی</th><th class="de">weil + جمله وابسته (فعل آخر)</th><th class="fa">معنی</th></tr>
+    <tr><td class="de" data-label="جمله اصلی">Ich lerne Deutsch,</td><td class="de" data-label="weil + جمله وابسته">weil ich in Deutschland arbeiten möchte.</td><td class="fa" data-label="معنی">چون می‌خوام در آلمان کار کنم.</td></tr>
+    <tr><td class="de" data-label="جمله اصلی">Er bleibt zu Hause,</td><td class="de" data-label="weil + جمله وابسته">weil er krank ist.</td><td class="fa" data-label="معنی">چون مریضه.</td></tr>
+  </table></div>
+
+  <div class="section-title">dass <span class="badge">که</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="de">جمله اصلی</th><th class="de">dass + جمله وابسته</th><th class="fa">معنی</th></tr>
+    <tr><td class="de" data-label="جمله اصلی">Ich glaube,</td><td class="de" data-label="dass + جمله وابسته">dass er recht hat.</td><td class="fa" data-label="معنی">فکر می‌کنم که حق داره.</td></tr>
+    <tr><td class="de" data-label="جمله اصلی">Ich weiß,</td><td class="de" data-label="dass + جمله وابسته">dass du müde bist.</td><td class="fa" data-label="معنی">می‌دونم که خسته‌ای.</td></tr>
+  </table></div>
+
+  <div class="section-title">wenn <span class="badge">اگر / هر وقت</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="de">جمله اصلی</th><th class="de">wenn + جمله وابسته</th><th class="fa">معنی</th></tr>
+    <tr><td class="de" data-label="جمله اصلی">Ich bin glücklich,</td><td class="de" data-label="wenn + جمله وابسته">wenn die Sonne scheint.</td><td class="fa" data-label="معنی">وقتی آفتابه خوشحالم.</td></tr>
+    <tr><td class="de" data-label="جمله اصلی">Ruf mich an,</td><td class="de" data-label="wenn + جمله وابسته">wenn du ankommst.</td><td class="fa" data-label="معنی">وقتی رسیدی زنگ بزن.</td></tr>
+  </table></div>
+
+  <div class="section-title">Imperativ <span class="badge">امری</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="fa">حالت</th><th class="de">مثال (kommen)</th><th class="fa">توضیح</th></tr>
+    <tr><td class="fa" data-label="حالت">du</td><td class="de" data-label="مثال (kommen)">Komm bitte!</td><td class="fa" data-label="توضیح">فعل + بدون -st</td></tr>
+    <tr><td class="fa" data-label="حالت">ihr</td><td class="de" data-label="مثال (kommen)">Kommt bitte!</td><td class="fa" data-label="توضیح">مثل حالت ihr عادی</td></tr>
+    <tr><td class="fa" data-label="حالت">Sie</td><td class="de" data-label="مثال (kommen)">Kommen Sie bitte!</td><td class="fa" data-label="توضیح">فعل + Sie (فعل اول جمله)</td></tr>
+  </table></div>
+</div>
+
+<!-- ===== DIALOGE ===== -->
+<div class="tab-panel" id="tab-dialoge">
+  <div class="section-title">پیش دکتر</div>
+  <div class="dialogue-card">
+    <div class="dialogue-header">Beim Arzt — پیش دکتر</div>
+    <div class="dialogue-body">
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Guten Tag! Was fehlt Ihnen?</div><div class="line-fa fa">روز بخیر! چه مشکلی دارید؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">P</span><div class="line-text"><div class="line-de de">Ich habe seit zwei Tagen Kopfschmerzen und Fieber.</div><div class="line-fa fa">دو روزه سردرد و تب دارم.</div></div></div>
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Haben Sie auch Halsschmerzen?</div><div class="line-fa fa">گلودرد هم دارید؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">P</span><div class="line-text"><div class="line-de de">Ja, ein bisschen.</div><div class="line-fa fa">بله، یه کم.</div></div></div>
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Das ist eine Erkältung. Nehmen Sie diese Tablette dreimal täglich.</div><div class="line-fa fa">سرماخوردگیه. این قرص رو روزی سه بار بخورید.</div></div></div>
+      <div class="line"><span class="speaker sp-b">P</span><div class="line-text"><div class="line-de de">Vielen Dank, Herr Doktor!</div><div class="line-fa fa">خیلی ممنون آقای دکتر!</div></div></div>
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Gute Besserung!</div><div class="line-fa fa">زودتر خوب بشید!</div></div></div>
+    </div>
+  </div>
+
+  <div class="section-title">خرید لباس</div>
+  <div class="dialogue-card">
+    <div class="dialogue-header">Kleidung kaufen — خرید لباس</div>
+    <div class="dialogue-body">
+      <div class="line"><span class="speaker sp-a">V</span><div class="line-text"><div class="line-de de">Guten Tag! Kann ich Ihnen helfen?</div><div class="line-fa fa">روز بخیر! کمکتون کنم؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">K</span><div class="line-text"><div class="line-de de">Ja, ich suche eine warme Jacke.</div><div class="line-fa fa">بله، دنبال یه ژاکت گرم می‌گردم.</div></div></div>
+      <div class="line"><span class="speaker sp-a">V</span><div class="line-text"><div class="line-de de">Welche Größe brauchen Sie?</div><div class="line-fa fa">چه سایزی می‌خواید؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">K</span><div class="line-text"><div class="line-de de">Größe M, bitte. Kann ich sie anprobieren?</div><div class="line-fa fa">سایز M لطفاً. می‌تونم پرو کنم؟</div></div></div>
+      <div class="line"><span class="speaker sp-a">V</span><div class="line-text"><div class="line-de de">Natürlich, die Umkleide ist dort.</div><div class="line-fa fa">البته، اتاق پرو اونجاست.</div></div></div>
+      <div class="line"><span class="speaker sp-b">K</span><div class="line-text"><div class="line-de de">Die Jacke passt gut! Was kostet sie?</div><div class="line-fa fa">ژاکت خوب می‌شینه! قیمتش چقدره؟</div></div></div>
+      <div class="line"><span class="speaker sp-a">V</span><div class="line-text"><div class="line-de de">Sie kostet 45 Euro.</div><div class="line-fa fa">۴۵ یورو.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section-title">پرسیدن مسیر پیشرفته</div>
+  <div class="dialogue-card">
+    <div class="dialogue-header">Nach dem Weg fragen — پرسیدن مسیر</div>
+    <div class="dialogue-body">
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Entschuldigung, wie komme ich zum Museum?</div><div class="line-fa fa">ببخشید، چطور به موزه برسم؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">B</span><div class="line-text"><div class="line-de de">Gehen Sie hier geradeaus bis zur Kreuzung.</div><div class="line-fa fa">اینجا مستقیم برید تا تقاطع.</div></div></div>
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Und dann?</div><div class="line-fa fa">بعدش؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">B</span><div class="line-text"><div class="line-de de">An der Ampel biegen Sie links ab. Das Museum ist gegenüber der Kirche.</div><div class="line-fa fa">دم چراغ راهنما چپ بپیچید. موزه روبروی کلیساست.</div></div></div>
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Ist das weit von hier?</div><div class="line-fa fa">از اینجا دوره؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">B</span><div class="line-text"><div class="line-de de">Nein, nur fünf Minuten zu Fuß.</div><div class="line-fa fa">نه، فقط پنج دقیقه پیاده.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section-title">برنامه‌ریزی آخر هفته</div>
+  <div class="dialogue-card">
+    <div class="dialogue-header">Verabredung — قرار گذاشتن</div>
+    <div class="dialogue-body">
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Hast du am Samstag Zeit?</div><div class="line-fa fa">شنبه وقت داری؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">B</span><div class="line-text"><div class="line-de de">Ja, warum?</div><div class="line-fa fa">آره، چطور؟</div></div></div>
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Ich mache eine Party. Möchtest du kommen?</div><div class="line-fa fa">یه مهمونی می‌گیرم. میای؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">B</span><div class="line-text"><div class="line-de de">Gern! Wann und wo?</div><div class="line-fa fa">با کمال میل! کِی و کجا؟</div></div></div>
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Um 19 Uhr, bei mir zu Hause. Bring auch etwas zu trinken mit.</div><div class="line-fa fa">ساعت ۱۹، خونه من. یه چیزی هم برای نوشیدن بیار.</div></div></div>
+      <div class="line"><span class="speaker sp-b">B</span><div class="line-text"><div class="line-de de">In Ordnung, bis Samstag!</div><div class="line-fa fa">باشه، تا شنبه!</div></div></div>
+    </div>
+  </div>
+
+  <div class="section-title">تعریف کردن از آخر هفته (Perfekt)</div>
+  <div class="dialogue-card">
+    <div class="dialogue-header">Das Wochenende erzählen — تعریف از آخر هفته</div>
+    <div class="dialogue-body">
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Was hast du am Wochenende gemacht?</div><div class="line-fa fa">آخر هفته چیکار کردی؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">B</span><div class="line-text"><div class="line-de de">Ich bin nach Salzburg gefahren und habe meine Familie besucht.</div><div class="line-fa fa">به سالزبورگ رفتم و از خانواده‌ام دیدن کردم.</div></div></div>
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Was habt ihr gemacht?</div><div class="line-fa fa">چیکار کردید؟</div></div></div>
+      <div class="line"><span class="speaker sp-b">B</span><div class="line-text"><div class="line-de de">Wir haben zusammen gekocht und sind spazieren gegangen.</div><div class="line-fa fa">با هم آشپزی کردیم و پیاده‌روی رفتیم.</div></div></div>
+      <div class="line"><span class="speaker sp-a">A</span><div class="line-text"><div class="line-de de">Das klingt schön!</div><div class="line-fa fa">قشنگ به نظر میاد!</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FRAGEN ===== -->
+<div class="tab-panel" id="tab-fragen">
+  <div class="tip-box">این سؤالات معمولاً در آزمون‌های A1.2 (Goethe/OSD/TELC) به‌ویژه در بخش شفاهی و توصیف تجربیات گذشته می‌آیند.</div>
+
+  <div class="qa-card">
+    <div class="qa-q de">Was haben Sie gestern gemacht?</div><div class="qa-fa fa">دیروز چیکار کردید؟</div>
+    <div class="qa-a de">Ich habe eingekauft und dann habe ich gekocht.</div>
+    <div class="qa-tip fa">همیشه با Perfekt (haben/sein + Partizip II) جواب بدید</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q de">Wie war Ihr Wochenende?</div><div class="qa-fa fa">آخر هفته‌تون چطور بود؟</div>
+    <div class="qa-a de">Es war schön. Ich bin ins Kino gegangen.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q de">Was tragen Sie gern?</div><div class="qa-fa fa">دوست دارید چی بپوشید؟</div>
+    <div class="qa-a de">Ich trage gern eine Jeans und ein T-Shirt.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q de">Was fehlt Ihnen, wenn Sie krank sind?</div><div class="qa-fa fa">وقتی مریضید چه مشکلی دارید؟</div>
+    <div class="qa-a de">Ich habe Kopfschmerzen und Fieber.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q de">Wie kommt man vom Bahnhof zu Ihrer Wohnung?</div><div class="qa-fa fa">از ایستگاه قطار چطور به خونه‌تون می‌رسیم؟</div>
+    <div class="qa-a de">Man geht geradeaus und dann links.</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q de">Was ist größer: Ihre Heimatstadt oder Berlin?</div><div class="qa-fa fa">کدوم بزرگتره: شهر شما یا برلین؟</div>
+    <div class="qa-a de">Berlin ist größer als meine Heimatstadt.</div>
+    <div class="qa-tip fa">قالب مقایسه: Komparativ + als</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q de">Warum lernen Sie Deutsch?</div><div class="qa-fa fa">چرا آلمانی یاد می‌گیرید؟</div>
+    <div class="qa-a de">Ich lerne Deutsch, weil ich in Österreich arbeiten möchte.</div>
+    <div class="qa-tip fa">حتماً از weil + فعل آخر استفاده کنید</div>
+  </div>
+  <div class="qa-card">
+    <div class="qa-q de">Was machen Sie, wenn Sie Zeit haben?</div><div class="qa-fa fa">وقتی وقت دارید چیکار می‌کنید؟</div>
+    <div class="qa-a de">Wenn ich Zeit habe, treffe ich Freunde oder lese ein Buch.</div>
+  </div>
+</div>
+
+<!-- ===== TOP 100 ===== -->
+<div class="tab-panel" id="tab-top100">
+  <div class="tip-box">این ۱۰۰ کلمه، ادامه‌ی ۱۰۰ کلمه‌ی A1.1 است (شماره ۱۰۱ تا ۲۰۰) — واژگان و عبارات کلیدی A1.2.</div>
+  <div class="section-title">افعال و اسم‌های کلیدی <span class="badge">۱۰۱–۱۵۰</span></div>
+  <div class="table-wrap card-mode"><table>
+    <tr><th class="de">#</th><th class="fa">کلمه</th><th class="fa">معنی</th><th class="de">#</th><th class="fa">کلمه</th><th class="fa">معنی</th></tr>
+    <tr><td class="de" data-label="#">101</td><td class="de" data-label="کلمه"><strong>anziehen</strong></td><td class="fa" data-label="معنی">پوشیدن</td><td class="de" data-label="#">126</td><td class="de" data-label="کلمه"><strong>die Ecke</strong></td><td class="fa" data-label="معنی">گوشه</td></tr>
+    <tr><td class="de" data-label="#">102</td><td class="de" data-label="کلمه"><strong>ausziehen</strong></td><td class="fa" data-label="معنی">درآوردن</td><td class="de" data-label="#">127</td><td class="de" data-label="کلمه"><strong>die Kreuzung</strong></td><td class="fa" data-label="معنی">تقاطع</td></tr>
+    <tr><td class="de" data-label="#">103</td><td class="de" data-label="کلمه"><strong>einsteigen</strong></td><td class="fa" data-label="معنی">سوار شدن</td><td class="de" data-label="#">128</td><td class="de" data-label="کلمه"><strong>die Ampel</strong></td><td class="fa" data-label="معنی">چراغ راهنما</td></tr>
+    <tr><td class="de" data-label="#">104</td><td class="de" data-label="کلمه"><strong>aussteigen</strong></td><td class="fa" data-label="معنی">پیاده شدن</td><td class="de" data-label="#">129</td><td class="de" data-label="کلمه"><strong>abbiegen</strong></td><td class="fa" data-label="معنی">پیچیدن</td></tr>
+    <tr><td class="de" data-label="#">105</td><td class="de" data-label="کلمه"><strong>umsteigen</strong></td><td class="fa" data-label="معنی">تعویض وسیله</td><td class="de" data-label="#">130</td><td class="de" data-label="کلمه"><strong>geradeaus</strong></td><td class="fa" data-label="معنی">مستقیم</td></tr>
+    <tr><td class="de" data-label="#">106</td><td class="de" data-label="کلمه"><strong>einladen</strong></td><td class="fa" data-label="معنی">دعوت کردن</td><td class="de" data-label="#">131</td><td class="de" data-label="کلمه"><strong>die Hose</strong></td><td class="fa" data-label="معنی">شلوار</td></tr>
+    <tr><td class="de" data-label="#">107</td><td class="de" data-label="کلمه"><strong>feiern</strong></td><td class="fa" data-label="معنی">جشن گرفتن</td><td class="de" data-label="#">132</td><td class="de" data-label="کلمه"><strong>das Hemd</strong></td><td class="fa" data-label="معنی">پیراهن</td></tr>
+    <tr><td class="de" data-label="#">108</td><td class="de" data-label="کلمه"><strong>tanzen</strong></td><td class="fa" data-label="معنی">رقصیدن</td><td class="de" data-label="#">133</td><td class="de" data-label="کلمه"><strong>der Pullover</strong></td><td class="fa" data-label="معنی">پلیور</td></tr>
+    <tr><td class="de" data-label="#">109</td><td class="de" data-label="کلمه"><strong>besuchen</strong></td><td class="fa" data-label="معنی">بازدید کردن</td><td class="de" data-label="#">134</td><td class="de" data-label="کلمه"><strong>die Jacke</strong></td><td class="fa" data-label="معنی">ژاکت</td></tr>
+    <tr><td class="de" data-label="#">110</td><td class="de" data-label="کلمه"><strong>fliegen</strong></td><td class="fa" data-label="معنی">پرواز کردن</td><td class="de" data-label="#">135</td><td class="de" data-label="کلمه"><strong>der Schuh</strong></td><td class="fa" data-label="معنی">کفش</td></tr>
+    <tr><td class="de" data-label="#">111</td><td class="de" data-label="کلمه"><strong>sich freuen</strong></td><td class="fa" data-label="معنی">خوشحال شدن</td><td class="de" data-label="#">136</td><td class="de" data-label="کلمه"><strong>der Kopf</strong></td><td class="fa" data-label="معنی">سر</td></tr>
+    <tr><td class="de" data-label="#">112</td><td class="de" data-label="کلمه"><strong>sich fühlen</strong></td><td class="fa" data-label="معنی">احساس کردن</td><td class="de" data-label="#">137</td><td class="de" data-label="کلمه"><strong>der Bauch</strong></td><td class="fa" data-label="معنی">شکم</td></tr>
+    <tr><td class="de" data-label="#">113</td><td class="de" data-label="کلمه"><strong>sich waschen</strong></td><td class="fa" data-label="معنی">خود را شستن</td><td class="de" data-label="#">138</td><td class="de" data-label="کلمه"><strong>der Rücken</strong></td><td class="fa" data-label="معنی">کمر</td></tr>
+    <tr><td class="de" data-label="#">114</td><td class="de" data-label="کلمه"><strong>aufwachen</strong></td><td class="fa" data-label="معنی">بیدار شدن</td><td class="de" data-label="#">139</td><td class="de" data-label="کلمه"><strong>der Hals</strong></td><td class="fa" data-label="معنی">گلو</td></tr>
+    <tr><td class="de" data-label="#">115</td><td class="de" data-label="کلمه"><strong>einschlafen</strong></td><td class="fa" data-label="معنی">خوابیدن</td><td class="de" data-label="#">140</td><td class="de" data-label="کلمه"><strong>die Schmerzen</strong></td><td class="fa" data-label="معنی">درد</td></tr>
+    <tr><td class="de" data-label="#">116</td><td class="de" data-label="کلمه"><strong>bleiben</strong></td><td class="fa" data-label="معنی">ماندن</td><td class="de" data-label="#">141</td><td class="de" data-label="کلمه"><strong>die Erkältung</strong></td><td class="fa" data-label="معنی">سرماخوردگی</td></tr>
+    <tr><td class="de" data-label="#">117</td><td class="de" data-label="کلمه"><strong>passieren</strong></td><td class="fa" data-label="معنی">اتفاق افتادن</td><td class="de" data-label="#">142</td><td class="de" data-label="کلمه"><strong>das Fieber</strong></td><td class="fa" data-label="معنی">تب</td></tr>
+    <tr><td class="de" data-label="#">118</td><td class="de" data-label="کلمه"><strong>weil</strong></td><td class="fa" data-label="معنی">چون</td><td class="de" data-label="#">143</td><td class="de" data-label="کلمه"><strong>die Tablette</strong></td><td class="fa" data-label="معنی">قرص</td></tr>
+    <tr><td class="de" data-label="#">119</td><td class="de" data-label="کلمه"><strong>dass</strong></td><td class="fa" data-label="معنی">که</td><td class="de" data-label="#">144</td><td class="de" data-label="کلمه"><strong>das Rezept</strong></td><td class="fa" data-label="معنی">نسخه</td></tr>
+    <tr><td class="de" data-label="#">120</td><td class="de" data-label="کلمه"><strong>wenn</strong></td><td class="fa" data-label="معنی">اگر / وقتی</td><td class="de" data-label="#">145</td><td class="de" data-label="کلمه"><strong>der Termin</strong></td><td class="fa" data-label="معنی">وقت ملاقات</td></tr>
+    <tr><td class="de" data-label="#">121</td><td class="de" data-label="کلمه"><strong>größer / kleiner</strong></td><td class="fa" data-label="معنی">بزرگ‌تر / کوچک‌تر</td><td class="de" data-label="#">146</td><td class="de" data-label="کلمه"><strong>das Museum</strong></td><td class="fa" data-label="معنی">موزه</td></tr>
+    <tr><td class="de" data-label="#">122</td><td class="de" data-label="کلمه"><strong>besser</strong></td><td class="fa" data-label="معنی">بهتر</td><td class="de" data-label="#">147</td><td class="de" data-label="کلمه"><strong>der Park</strong></td><td class="fa" data-label="معنی">پارک</td></tr>
+    <tr><td class="de" data-label="#">123</td><td class="de" data-label="کلمه"><strong>als</strong></td><td class="fa" data-label="معنی">از (در مقایسه)</td><td class="de" data-label="#">148</td><td class="de" data-label="کلمه"><strong>die Party</strong></td><td class="fa" data-label="معنی">مهمانی</td></tr>
+    <tr><td class="de" data-label="#">124</td><td class="de" data-label="کلمه"><strong>mich / dich / sich</strong></td><td class="fa" data-label="معنی">ضمیر انعکاسی</td><td class="de" data-label="#">149</td><td class="de" data-label="کلمه"><strong>das Hobby</strong></td><td class="fa" data-label="معنی">سرگرمی</td></tr>
+    <tr><td class="de" data-label="#">125</td><td class="de" data-label="کلمه"><strong>mir / dir / ihm</strong></td><td class="fa" data-label="معنی">ضمیر Dativ</td><td class="de" data-label="#">150</td><td class="de" data-label="کلمه"><strong>der Ausflug</strong></td><td class="fa" data-label="معنی">گشت</td></tr>
+  </table></div>
+
+  <div class="section-title">عبارات کلیدی <span class="badge">۱۵۱–۱۷۵</span></div>
+  <div class="table-wrap"><table>
+    <tr><th class="de">#</th><th class="fa">کلمه / عبارت</th><th class="fa">معنی</th><th class="de">#</th><th class="fa">کلمه / عبارت</th><th class="fa">معنی</th></tr>
+    <tr><td class="de" data-label="#">151</td><td class="de" data-label="کلمه"><strong>Was fehlt Ihnen?</strong></td><td class="fa" data-label="معنی">چه مشکلی دارید؟</td><td class="de" data-label="#">164</td><td class="de" data-label="کلمه"><strong>Gute Besserung!</strong></td><td class="fa" data-label="معنی">زودتر خوب بشید!</td></tr>
+    <tr><td class="de" data-label="#">152</td><td class="de" data-label="کلمه"><strong>Kann ich Ihnen helfen?</strong></td><td class="fa" data-label="معنی">کمکتون کنم؟</td><td class="de" data-label="#">165</td><td class="de" data-label="کلمه"><strong>Was kostet das?</strong></td><td class="fa" data-label="معنی">قیمتش چقدره؟</td></tr>
+    <tr><td class="de" data-label="#">153</td><td class="de" data-label="کلمه"><strong>Ich suche ...</strong></td><td class="fa" data-label="معنی">دنبال ... می‌گردم</td><td class="de" data-label="#">166</td><td class="de" data-label="کلمه"><strong>Das passt gut.</strong></td><td class="fa" data-label="معنی">خوب می‌شینه.</td></tr>
+    <tr><td class="de" data-label="#">154</td><td class="de" data-label="کلمه"><strong>Wie komme ich zu ...?</strong></td><td class="fa" data-label="معنی">چطور به ... برسم؟</td><td class="de" data-label="#">167</td><td class="de" data-label="کلمه"><strong>Ist das weit von hier?</strong></td><td class="fa" data-label="معنی">از اینجا دوره؟</td></tr>
+    <tr><td class="de" data-label="#">155</td><td class="de" data-label="کلمه"><strong>zu Fuß</strong></td><td class="fa" data-label="معنی">پیاده</td><td class="de" data-label="#">168</td><td class="de" data-label="کلمه"><strong>Hast du Zeit?</strong></td><td class="fa" data-label="معنی">وقت داری؟</td></tr>
+    <tr><td class="de" data-label="#">156</td><td class="de" data-label="کلمه"><strong>gegenüber</strong></td><td class="fa" data-label="معنی">روبروی</td><td class="de" data-label="#">169</td><td class="de" data-label="کلمه"><strong>Ich lade dich ein.</strong></td><td class="fa" data-label="معنی">دعوتت می‌کنم.</td></tr>
+    <tr><td class="de" data-label="#">157</td><td class="de" data-label="کلمه"><strong>der erste / zweite</strong></td><td class="fa" data-label="معنی">اول / دوم</td><td class="de" data-label="#">170</td><td class="de" data-label="کلمه"><strong>Was hast du gemacht?</strong></td><td class="fa" data-label="معنی">چیکار کردی؟</td></tr>
+    <tr><td class="de" data-label="#">158</td><td class="de" data-label="کلمه"><strong>Der Wievielte ist heute?</strong></td><td class="fa" data-label="معنی">امروز چندمه؟</td><td class="de" data-label="#">171</td><td class="de" data-label="کلمه"><strong>Wie war ...?</strong></td><td class="fa" data-label="معنی">... چطور بود؟</td></tr>
+    <tr><td class="de" data-label="#">159</td><td class="de" data-label="کلمه"><strong>Wann hast du Geburtstag?</strong></td><td class="fa" data-label="معنی">تولدت کیه؟</td><td class="de" data-label="#">172</td><td class="de" data-label="کلمه"><strong>am liebsten</strong></td><td class="fa" data-label="معنی">بیشتر از همه دوست دارم</td></tr>
+    <tr><td class="de" data-label="#">160</td><td class="de" data-label="کلمه"><strong>Kann ich das anprobieren?</strong></td><td class="fa" data-label="معنی">می‌تونم پرو کنم؟</td><td class="de" data-label="#">173</td><td class="de" data-label="کلمه"><strong>am besten</strong></td><td class="fa" data-label="معنی">بهترین</td></tr>
+    <tr><td class="de" data-label="#">161</td><td class="de" data-label="کلمه"><strong>die Größe</strong></td><td class="fa" data-label="معنی">سایز</td><td class="de" data-label="#">174</td><td class="de" data-label="کلمه"><strong>am meisten</strong></td><td class="fa" data-label="معنی">بیشترین</td></tr>
+    <tr><td class="de" data-label="#">162</td><td class="de" data-label="کلمه"><strong>anprobieren</strong></td><td class="fa" data-label="معنی">پرو کردن</td><td class="de" data-label="#">175</td><td class="de" data-label="کلمه"><strong>Ich glaube, dass ...</strong></td><td class="fa" data-label="معنی">فکر می‌کنم که ...</td></tr>
+    <tr><td class="de" data-label="#">163</td><td class="de" data-label="کلمه"><strong>Ich habe Kopfschmerzen.</strong></td><td class="fa" data-label="معنی">سردرد دارم.</td><td class="de" data-label="#">176</td><td class="de" data-label="کلمه"><strong>Ich weiß, dass ...</strong></td><td class="fa" data-label="معنی">می‌دونم که ...</td></tr>
+  </table></div>
+
+  <div class="section-title">افعال بی‌قاعده و رنگ‌ها <span class="badge">۱۷۷–۲۰۰</span></div>
+  <div class="table-wrap"><table>
+    <tr><th class="de">#</th><th class="fa">کلمه</th><th class="fa">معنی</th><th class="de">#</th><th class="fa">کلمه</th><th class="fa">معنی</th></tr>
+    <tr><td class="de" data-label="#">177</td><td class="de" data-label="کلمه"><strong>rot</strong></td><td class="fa" data-label="معنی">قرمز</td><td class="de" data-label="#">189</td><td class="de" data-label="کلمه"><strong>schwarz</strong></td><td class="fa" data-label="معنی">سیاه</td></tr>
+    <tr><td class="de" data-label="#">178</td><td class="de" data-label="کلمه"><strong>blau</strong></td><td class="fa" data-label="معنی">آبی</td><td class="de" data-label="#">190</td><td class="de" data-label="کلمه"><strong>weiß</strong></td><td class="fa" data-label="معنی">سفید</td></tr>
+    <tr><td class="de" data-label="#">179</td><td class="de" data-label="کلمه"><strong>grün</strong></td><td class="fa" data-label="معنی">سبز</td><td class="de" data-label="#">191</td><td class="de" data-label="کلمه"><strong>grau</strong></td><td class="fa" data-label="معنی">خاکستری</td></tr>
+    <tr><td class="de" data-label="#">180</td><td class="de" data-label="کلمه"><strong>gelb</strong></td><td class="fa" data-label="معنی">زرد</td><td class="de" data-label="#">192</td><td class="de" data-label="کلمه"><strong>braun</strong></td><td class="fa" data-label="معنی">قهوه‌ای</td></tr>
+    <tr><td class="de" data-label="#">181</td><td class="de" data-label="کلمه"><strong>tragen</strong></td><td class="fa" data-label="معنی">پوشیدن / حمل کردن</td><td class="de" data-label="#">193</td><td class="de" data-label="کلمه"><strong>der Sport</strong></td><td class="fa" data-label="معنی">ورزش</td></tr>
+    <tr><td class="de" data-label="#">182</td><td class="de" data-label="کلمه"><strong>tun weh</strong></td><td class="fa" data-label="معنی">درد کردن</td><td class="de" data-label="#">194</td><td class="de" data-label="کلمه"><strong>das Fahrrad</strong></td><td class="fa" data-label="معنی">دوچرخه</td></tr>
+    <tr><td class="de" data-label="#">183</td><td class="de" data-label="کلمه"><strong>abbiegen</strong></td><td class="fa" data-label="معنی">پیچیدن</td><td class="de" data-label="#">195</td><td class="de" data-label="کلمه"><strong>das Konzert</strong></td><td class="fa" data-label="معنی">کنسرت</td></tr>
+    <tr><td class="de" data-label="#">184</td><td class="de" data-label="کلمه"><strong>treffen (sich)</strong></td><td class="fa" data-label="معنی">همدیگر را دیدن</td><td class="de" data-label="#">196</td><td class="de" data-label="کلمه"><strong>mitbringen</strong></td><td class="fa" data-label="معنی">همراه آوردن</td></tr>
+    <tr><td class="de" data-label="#">185</td><td class="de" data-label="کلمه"><strong>fernsehen</strong></td><td class="fa" data-label="معنی">تلویزیون دیدن</td><td class="de" data-label="#">197</td><td class="de" data-label="کلمه"><strong>sich ausruhen</strong></td><td class="fa" data-label="معنی">استراحت کردن</td></tr>
+    <tr><td class="de" data-label="#">186</td><td class="de" data-label="کلمه"><strong>die Kirche</strong></td><td class="fa" data-label="معنی">کلیسا</td><td class="de" data-label="#">198</td><td class="de" data-label="کلمه"><strong>der Platz</strong></td><td class="fa" data-label="معنی">میدان</td></tr>
+    <tr><td class="de" data-label="#">187</td><td class="de" data-label="کلمه"><strong>das Kino</strong></td><td class="fa" data-label="معنی">سینما</td><td class="de" data-label="#">199</td><td class="de" data-label="کلمه"><strong>die Apotheke</strong></td><td class="fa" data-label="معنی">داروخانه</td></tr>
+    <tr><td class="de" data-label="#">188</td><td class="de" data-label="کلمه"><strong>der Kuchen</strong></td><td class="fa" data-label="معنی">کیک</td><td class="de" data-label="#">200</td><td class="de" data-label="کلمه"><strong>die Umkleide</strong></td><td class="fa" data-label="معنی">اتاق پرو</td></tr>
+  </table></div>
+</div>
+
+</div>
+
+<footer>
+  Menschen A1.2 — مرجع کامل فارسی | ادامه‌ی Menschen A1.1 | ساخته شده برای یادگیرندگان فارسی‌زبان زبان آلمانی
+</footer>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('searchResults').classList.remove('active');
+  document.getElementById('globalSearch').value = '';
+}
+
+function doSearch(q) {
+  const sr = document.getElementById('searchResults');
+  const panels = document.querySelectorAll('.tab-panel');
+  if (!q.trim()) {
+    sr.classList.remove('active');
+    return;
+  }
+  const lq = q.toLowerCase();
+  let results = '';
+  document.querySelectorAll('table tr').forEach(row => {
+    const txt = row.innerText.toLowerCase();
+    if (txt.includes(lq) && row.querySelector('td')) {
+      results += '<div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:13px">' + row.innerHTML.replace(/<td>/g,'<span style="padding:0 8px 0 0;display:inline-block">').replace(/<\/td>/g,'</span>') + '</div>';
+    }
+  });
+  if (!results) results = '<p style="color:var(--text3);font-size:13px">نتیجه‌ای پیدا نشد.</p>';
+  sr.innerHTML = '<div class="section-title">نتایج جستجو</div>' + results;
+  sr.classList.add('active');
+}
+</script>
+</body>
+</html>
